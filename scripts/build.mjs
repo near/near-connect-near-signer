@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Bundles the near-connect side of the camera transfer into two files in host/optical/:
+// Bundles the near-connect side of the camera transfer into two files at the root of the repository:
 //
 //   near-signer-qr-executor.js    the executor: near-connect loads it from a single URL into a
 //                                 sandboxed iframe, where modules can't import each other
@@ -9,20 +9,20 @@
 // Both outputs are committed; CI rebuilds them and fails if they differ, so run this after changing
 // any of their parts:
 //
-//   host/optical/vendor/qrcode-generator.js   QR generator (MIT), unchanged
-//   host/optical/vendor/jsQR.js               QR reader (Apache-2.0), unchanged
-//   host/optical/optical.mjs                  the codec
-//   host/optical/sha3.mjs                     SHA3-256, for ML-DSA-65 key handles and universal account ids
-//   host/optical/borsh.mjs                    transactions, delegate actions, NEP-413 payloads, keys and account ids
-//   host/optical/qr.mjs                       drawing
-//   host/optical/scan.mjs                     reading the phone's answer with a camera or from a photo
-//   host/optical/executor/ble.js              the Bluetooth transport (Web Bluetooth, Ledger protocol)
-//   host/optical/executor/main.js             the executor itself
-//   host/optical/executor/camera.html, camera.js   the camera page
+//   vendor/qrcode-generator.js   QR generator (MIT), unchanged
+//   vendor/jsQR.js               QR reader (Apache-2.0), unchanged
+//   optical.mjs                  the codec
+//   sha3.mjs                     SHA3-256, for ML-DSA-65 key handles and universal account ids
+//   borsh.mjs                    transactions, delegate actions, NEP-413 payloads, keys and account ids
+//   qr.mjs                       drawing
+//   scan.mjs                     reading the phone's answer with a camera or from a photo
+//   executor/ble.js              the Bluetooth transport (Web Bluetooth, Ledger protocol)
+//   executor/main.js             the executor itself
+//   executor/camera.html, camera.js   the camera page
 
 import fs from "node:fs";
 
-const root = new URL("../host/optical/", import.meta.url);
+const root = new URL("../", import.meta.url);
 const read = (name) => fs.readFileSync(new URL(name, root), "utf8");
 
 /// A module's code as a plain script: no imports (every part is in scope), no exports.
@@ -38,13 +38,13 @@ function plain(name) {
 
 function write(name, content) {
     fs.writeFileSync(new URL(name, root), content);
-    console.log(`host/optical/${name}: ${content.length} bytes`);
+    console.log(`${name}: ${content.length} bytes`);
 }
 
 const credits = [
     "Contains qrcode-generator (MIT, Kazuhiko Arase; see",
-    "host/optical/vendor/LICENSE-qrcode-generator) and jsQR (Apache-2.0, Cosmo Wolfe; see",
-    "host/optical/vendor/LICENSE-jsQR).",
+    "vendor/LICENSE-qrcode-generator) and jsQR (Apache-2.0, Cosmo Wolfe; see",
+    "vendor/LICENSE-jsQR).",
 ];
 
 // The executor.
@@ -58,9 +58,9 @@ write(
     "near-signer-qr-executor.js",
     [
         "// near-signer-qr-executor.js: the NEAR Signer camera executor for near-connect.",
-        "// Built by scripts/build-optical-executor.mjs from host/optical/; do not edit. See",
-        "// host/optical/executor/main.js for the manifest and the executor, and README.md",
-        `// "Camera transfer" for the format. ${credits[0]}`,
+        "// Built by scripts/build.mjs in github.com/near/near-connect-near-signer; do not edit. See",
+        "// executor/main.js there for the manifest and the executor, and near-signer-ios's README.md,",
+        `// "Camera transfer", for the format. ${credits[0]}`,
         `// ${credits[1]}`,
         `// ${credits[2]}`,
         "(() => {",
@@ -85,9 +85,9 @@ const marker = "<script>/* BUILD: vendor/jsQR.js optical.mjs scan.mjs executor/c
 const page = read("executor/camera.html");
 if (!page.includes(marker)) throw new Error("executor/camera.html: the BUILD script marker is missing");
 const script = [
-    "// Built by scripts/build-optical-executor.mjs from host/optical/; do not edit. See",
-    `// host/optical/executor/camera.js. Contains jsQR (Apache-2.0, Cosmo Wolfe; see`,
-    "// host/optical/vendor/LICENSE-jsQR).",
+    "// Built by scripts/build.mjs in github.com/near/near-connect-near-signer; do not edit. See",
+    `// executor/camera.js there. Contains jsQR (Apache-2.0, Cosmo Wolfe; see`,
+    "// vendor/LICENSE-jsQR).",
     "(() => {",
     "// ---- vendor/jsQR.js",
     read("vendor/jsQR.js"),

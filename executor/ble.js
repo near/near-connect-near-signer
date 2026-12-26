@@ -1,5 +1,5 @@
 // NEAR Signer over Bluetooth, for the near-connect executor: Web Bluetooth against the phone's
-// Ledger Nano X emulation (README.md "Protocol"). The phone advertises the Nano X service and
+// Ledger Nano X emulation (near-signer-ios's README.md, "Protocol"). The phone advertises the Nano X service and
 // speaks the NEAR Ledger app's APDUs, so this is the Ledger protocol with one bit added (the
 // key type, below): Ledger framing on the GATT characteristics, standard 250-byte chunks for
 // signing, the Ledger app's status words. The answers are typed by their length, as the camera transfer's are: a 32-byte
@@ -8,11 +8,11 @@
 // big enough to need it is better off as QR codes, and near-signer-host has it for the terminal.
 //
 // Ported from near-connect's own Ledger executor (github.com/near/near-connect-ledger: the
-// functions transportConnect, bleExchange, getPublicKey and sign), which host/compat/ runs against
+// functions transportConnect, bleExchange, getPublicKey and sign), which its host/compat/ runs against
 // the simulator; this is the Bluetooth part alone, with no USB, HID or app opening, and the device
 // chooser asks for the Nano X service only. A plain script like executor/main.js:
-// scripts/build-optical-executor.mjs bundles it after optical.mjs, whose pathBytes and
-// statusMessage it uses, and host/optical/test_ble.mjs runs it in Node against
+// scripts/build.mjs bundles it after optical.mjs, whose pathBytes and
+// statusMessage it uses, and test_ble.mjs runs it in Node against
 // near-signer-sim --ble-packets through a fake navigator.bluetooth.
 //
 // The one thing added to the Ledger app's commands: P1's bit 0x40 asks for the ML-DSA-65 key at

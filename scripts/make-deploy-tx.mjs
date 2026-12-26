@@ -5,7 +5,7 @@
 //
 //   node scripts/make-deploy-tx.mjs > deploy-tx.b64
 
-import { buildTransaction, bytesToBase64 } from "../host/optical/borsh.mjs";
+import { buildTransaction, bytesToBase64 } from "../borsh.mjs";
 
 const code = new Uint8Array(300_000);
 let x = 0x1234_5678;

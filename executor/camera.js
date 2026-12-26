@@ -20,7 +20,7 @@
 // check mark and a ring when the answer went through, a shake when a code was not it, "Try again"
 // when the camera could not start, and "Switch camera" when there is more than one.
 //
-// scripts/build-optical-executor.mjs inlines this with jsQR, optical.mjs (parseResponse) and
+// scripts/build.mjs inlines this with jsQR, optical.mjs (parseResponse) and
 // scan.mjs into near-signer-qr-camera.html, so the page is one file to serve, like the executor.
 
 const $ = (id) => document.getElementById(id);

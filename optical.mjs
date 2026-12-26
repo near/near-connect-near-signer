@@ -1,7 +1,7 @@
 // Camera transfer: the computer shows a request to NEAR Signer as a loop of QR codes, and the
 // phone answers with one QR code, or with a loop of its own when the answer is longer than one
-// code holds (an ML-DSA-65 key or signature). The format is specified in README.md ("Camera
-// transfer").
+// code holds (an ML-DSA-65 key or signature). The format is specified in
+// near-signer-ios's README.md, "Camera transfer".
 //
 // This file is the codec only, with no dependencies, for Node and browsers alike. The QR codes
 // themselves are drawn by qr.mjs (terminal, canvas), the command line by near-signer-qr.mjs.

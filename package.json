@@ -1,16 +1,21 @@
 {
-  "name": "near-signer-optical",
+  "name": "near-connect-near-signer",
   "private": true,
-  "description": "The computer side of NEAR Signer's camera transfer: codec, terminal CLI, browser page, the near-connect executor (with its Bluetooth transport) and its camera page. No runtime dependencies; the dev dependencies lint it.",
+  "description": "NEAR Signer for near-connect: the wallet executor (QR codes and Bluetooth) and its camera page, with the camera transfer's codec, a terminal CLI and a browser page. No runtime dependencies.",
   "license": "MIT",
+  "repository": "github:near/near-connect-near-signer",
   "scripts": {
+    "build": "node scripts/build.mjs",
+    "format": "prettier --write \"*.mjs\" \"executor/*.js\" \"browser-test/*.mjs\" \"scripts/*.mjs\" \"test-support/*.mjs\"",
+    "format:check": "prettier --check \"*.mjs\" \"executor/*.js\" \"browser-test/*.mjs\" \"scripts/*.mjs\" \"test-support/*.mjs\"",
     "lint": "eslint .",
     "test": "node --test test_optical.mjs",
-    "build": "node ../../scripts/build-optical-executor.mjs"
+    "test:sim": "scripts/test-sim.sh"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "eslint": "10.16.0",
-    "globals": "17.14.0"
+    "globals": "17.14.0",
+    "prettier": "3.10.1"
   }
 }

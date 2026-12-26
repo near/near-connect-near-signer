@@ -1,4 +1,4 @@
-// Unit tests for the camera transfer codec: `node --test host/optical/`.
+// Unit tests for the camera transfer codec: `npm test`.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import zlib from "node:zlib";
@@ -126,7 +126,7 @@ test("fountainIndexes is deterministic and within bounds", () => {
 });
 
 test("borsh builders reproduce near-api-js bytes", () => {
-    // The transfer host/compat uses: alice.testnet -> bob.testnet, built by near-api-js.
+    // The transfer near-signer-ios's fixtures hold: alice.testnet -> bob.testnet, built by near-api-js.
     const expected = base64ToBytes(
         "DQAAAGFsaWNlLnRlc3RuZXQAxXHjPi42wsco1hfqd6iOIyDIaX6si0Y638ASi5aCXL8HAAAAAAAAAAsAAABib2IudGVzdG5ldDlKvrNecHYJ3o9ztj1DvRo3b/5nk1yqaJN90pvATmc8AQAAAAMAAIBxZDO2KaM9AQAAAAAA",
     );

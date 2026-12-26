@@ -1,14 +1,14 @@
 // Tests of the executor's Bluetooth transport (executor/ble.js) in Node: the pure parts first
 // (Ledger framing, APDU layout, chunking, the status words), then the whole thing against
-// near-signer-sim --ble-packets through the fake navigator.bluetooth of host/compat/, which
+// near-signer-sim --ble-packets through the fake navigator.bluetooth of test-support/, which
 // forwards GATT writes to the simulator over TCP and turns its replies into notifications. The
 // simulator is started here, on a port of its own, so this needs it built:
 //
-//   swift build --product near-signer-sim && node host/optical/test_ble.mjs
+//   (cd ../near-signer-ios && swift build --product near-signer-sim) && node test_ble.mjs
 //
 // (NEAR_SIGNER_SIM names another binary, NEAR_SIGNER_SIM_PORT another port.) ble.js is a plain
 // script for the executor's bundle, so it runs here in a vm context with the two functions it
-// takes from optical.mjs, as host/compat/near-connect-ledger-executor.mjs runs near-connect's.
+// takes from optical.mjs, as near-signer-ios's host/compat/near-connect-ledger-executor.mjs runs near-connect's.
 //
 // The quantum-safe key is asked for at the same path as the classic one, 44'/397'/0'/0'/1',
 // with P1's bit 0x40 on every command: the simulator answers with the phrase's ML-DSA-65 key
@@ -24,10 +24,11 @@ import { fileURLToPath } from "node:url";
 import { after, before, test } from "node:test";
 import { pathBytes, statusMessage } from "./optical.mjs";
 import { NEP413_PREFIX, base58Decode, buildTransaction, concat, nep413Payload, publicKeyString } from "./borsh.mjs";
-import { makeFakeBluetooth } from "../compat/fake-bluetooth.mjs";
+import { makeFakeBluetooth } from "./test-support/fake-bluetooth.mjs";
 
 const SIM =
-    process.env.NEAR_SIGNER_SIM ?? fileURLToPath(new URL("../../.build/debug/near-signer-sim", import.meta.url));
+    process.env.NEAR_SIGNER_SIM ??
+    fileURLToPath(new URL("../near-signer-ios/.build/debug/near-signer-sim", import.meta.url));
 const PORT = Number(process.env.NEAR_SIGNER_SIM_PORT ?? 9996);
 const CLASSIC_PATH = "44'/397'/0'/0'/1'";
 // The BIP-39 test phrase's key at the classic path, and a transfer it signs (Fixtures.swift).
@@ -210,7 +211,9 @@ let sim = null;
 
 before(async () => {
     if (!fs.existsSync(SIM)) {
-        throw new Error(`${SIM} is not built: swift build --product near-signer-sim (or set NEAR_SIGNER_SIM)`);
+        throw new Error(
+            `${SIM} is not built: swift build --product near-signer-sim in near-signer-ios (or set NEAR_SIGNER_SIM)`,
+        );
     }
     sim = spawn(SIM, ["--ble-packets", "--port", String(PORT), "--auto-approve"], {
         stdio: ["ignore", "pipe", "pipe"],

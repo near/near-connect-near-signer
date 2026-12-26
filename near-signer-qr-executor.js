@@ -1,9 +1,9 @@
 // near-signer-qr-executor.js: the NEAR Signer camera executor for near-connect.
-// Built by scripts/build-optical-executor.mjs from host/optical/; do not edit. See
-// host/optical/executor/main.js for the manifest and the executor, and README.md
-// "Camera transfer" for the format. Contains qrcode-generator (MIT, Kazuhiko Arase; see
-// host/optical/vendor/LICENSE-qrcode-generator) and jsQR (Apache-2.0, Cosmo Wolfe; see
-// host/optical/vendor/LICENSE-jsQR).
+// Built by scripts/build.mjs in github.com/near/near-connect-near-signer; do not edit. See
+// executor/main.js there for the manifest and the executor, and near-signer-ios's README.md,
+// "Camera transfer", for the format. Contains qrcode-generator (MIT, Kazuhiko Arase; see
+// vendor/LICENSE-qrcode-generator) and jsQR (Apache-2.0, Cosmo Wolfe; see
+// vendor/LICENSE-jsQR).
 (() => {
 // ---- vendor/qrcode-generator.js
 //---------------------------------------------------------------------
@@ -12410,8 +12410,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 // ---- optical.mjs
 // Camera transfer: the computer shows a request to NEAR Signer as a loop of QR codes, and the
 // phone answers with one QR code, or with a loop of its own when the answer is longer than one
-// code holds (an ML-DSA-65 key or signature). The format is specified in README.md ("Camera
-// transfer").
+// code holds (an ML-DSA-65 key or signature). The format is specified in
+// near-signer-ios's README.md, "Camera transfer".
 //
 // This file is the codec only, with no dependencies, for Node and browsers alike. The QR codes
 // themselves are drawn by qr.mjs (terminal, canvas), the command line by near-signer-qr.mjs.
@@ -13922,7 +13922,7 @@ function scanVideo(video, onCodes, every = 30) {
 
 // ---- executor/ble.js
 // NEAR Signer over Bluetooth, for the near-connect executor: Web Bluetooth against the phone's
-// Ledger Nano X emulation (README.md "Protocol"). The phone advertises the Nano X service and
+// Ledger Nano X emulation (near-signer-ios's README.md, "Protocol"). The phone advertises the Nano X service and
 // speaks the NEAR Ledger app's APDUs, so this is the Ledger protocol with one bit added (the
 // key type, below): Ledger framing on the GATT characteristics, standard 250-byte chunks for
 // signing, the Ledger app's status words. The answers are typed by their length, as the camera transfer's are: a 32-byte
@@ -13931,11 +13931,11 @@ function scanVideo(video, onCodes, every = 30) {
 // big enough to need it is better off as QR codes, and near-signer-host has it for the terminal.
 //
 // Ported from near-connect's own Ledger executor (github.com/near/near-connect-ledger: the
-// functions transportConnect, bleExchange, getPublicKey and sign), which host/compat/ runs against
+// functions transportConnect, bleExchange, getPublicKey and sign), which its host/compat/ runs against
 // the simulator; this is the Bluetooth part alone, with no USB, HID or app opening, and the device
 // chooser asks for the Nano X service only. A plain script like executor/main.js:
-// scripts/build-optical-executor.mjs bundles it after optical.mjs, whose pathBytes and
-// statusMessage it uses, and host/optical/test_ble.mjs runs it in Node against
+// scripts/build.mjs bundles it after optical.mjs, whose pathBytes and
+// statusMessage it uses, and test_ble.mjs runs it in Node against
 // near-signer-sim --ble-packets through a fake navigator.bluetooth.
 //
 // The one thing added to the Ledger app's commands: P1's bit 0x40 asks for the ML-DSA-65 key at
@@ -14263,10 +14263,10 @@ async function bleRequest(link, { kind, path, keyType = "ed25519", payload = new
 // ---- executor/main.js
 // NEAR Signer executor for near-connect: the request goes to the phone as a loop of QR codes and
 // the answer comes back as one QR code, or as a loop of codes when it is longer than one holds
-// (see README.md "Camera transfer"). That needs no radio: the phone's camera is the only input, and
-// a camera on this side (live, or a photo taken in place on a phone or tablet), or typing, the way
-// back. In a browser with Web Bluetooth (Chrome, Edge) every request can go over Bluetooth
-// instead, to the phone's Ledger Mode (README.md "Protocol", ble.js here): each request screen
+// (see near-signer-ios's README.md, "Camera transfer"). That needs no radio: the phone's camera is
+// the only input, and a camera on this side (live, or a photo taken in place on a phone or tablet),
+// or typing, the way back. In a browser with Web Bluetooth (Chrome, Edge) every request can go over Bluetooth
+// instead, to the phone's Ledger Mode (its README.md, "Protocol"; ble.js here): each request screen
 // offers the other way, and the way taken is remembered for the next request.
 //
 // The phone's key is ed25519 or ML-DSA-65 (post-quantum, NEP-645), chosen by the connect
@@ -14282,9 +14282,9 @@ async function bleRequest(link, { kind, path, keyType = "ed25519", payload = new
 // is none, and has the phone sign the activation transaction when the account is still
 // uninitialized (one more request, "Activate the account"), then goes on with the app's request.
 //
-// This file is the executor's own code. scripts/build-optical-executor.mjs bundles it with the
+// This file is the executor's own code. scripts/build.mjs bundles it with the
 // codec (optical.mjs, qr.mjs, borsh.mjs), the Bluetooth transport (ble.js) and the vendored QR
-// generator into the single file near-connect loads, host/optical/near-signer-qr-executor.js. Its
+// generator into the single file near-connect loads, near-signer-qr-executor.js. Its
 // manifest entry (the schema of near-connect 0.11; every field below is required by
 // `registerDebugWallet`):
 //

@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request cancels the run in progress.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    # Unlike the default shell, this one fails a step when any command in a pipe fails.
+    shell: bash
+
+env:
+  NODE_VERSION: "24"
+
+jobs:
+  # The browser tests stay manual (they need Chromium and testnet).
+  check:
+    name: Lint, test and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: shellcheck scripts/*.sh
+      - run: npm test
+      - name: Rebuild the executor bundle and the camera page
+        run: npm run build
+      - name: Compare with the committed files
+        run: git diff --exit-code -- near-signer-qr-executor.js near-signer-qr-camera.html
+
+  # Both transports against the app's own signing core, built from near-signer-ios's main branch, so
+  # a change of the format on either side shows up here.
+  simulator:
+    name: Test against near-signer-sim
+    runs-on: ubuntu-24.04
+    container: swift:6.3-noble
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: near/near-signer-ios
+          path: near-signer-ios
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: near-signer-ios/.build
+          key: swiftpm-linux-swift6.3-${{ hashFiles('near-signer-ios/Package.swift') }}
+      - run: swift build --package-path near-signer-ios --product near-signer-sim
+      # $GITHUB_WORKSPACE, not github.workspace: in a container only the former is the path inside it.
+      - run: NEAR_SIGNER_SIM="$GITHUB_WORKSPACE/near-signer-ios/.build/debug/near-signer-sim" scripts/test-sim.sh

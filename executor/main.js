@@ -1,9 +1,9 @@
 // NEAR Signer executor for near-connect: the request goes to the phone as a loop of QR codes and
 // the answer comes back as one QR code, or as a loop of codes when it is longer than one holds
-// (see README.md "Camera transfer"). That needs no radio: the phone's camera is the only input, and
-// a camera on this side (live, or a photo taken in place on a phone or tablet), or typing, the way
-// back. In a browser with Web Bluetooth (Chrome, Edge) every request can go over Bluetooth
-// instead, to the phone's Ledger Mode (README.md "Protocol", ble.js here): each request screen
+// (see near-signer-ios's README.md, "Camera transfer"). That needs no radio: the phone's camera is
+// the only input, and a camera on this side (live, or a photo taken in place on a phone or tablet),
+// or typing, the way back. In a browser with Web Bluetooth (Chrome, Edge) every request can go over Bluetooth
+// instead, to the phone's Ledger Mode (its README.md, "Protocol"; ble.js here): each request screen
 // offers the other way, and the way taken is remembered for the next request.
 //
 // The phone's key is ed25519 or ML-DSA-65 (post-quantum, NEP-645), chosen by the connect
@@ -19,9 +19,9 @@
 // is none, and has the phone sign the activation transaction when the account is still
 // uninitialized (one more request, "Activate the account"), then goes on with the app's request.
 //
-// This file is the executor's own code. scripts/build-optical-executor.mjs bundles it with the
+// This file is the executor's own code. scripts/build.mjs bundles it with the
 // codec (optical.mjs, qr.mjs, borsh.mjs), the Bluetooth transport (ble.js) and the vendored QR
-// generator into the single file near-connect loads, host/optical/near-signer-qr-executor.js. Its
+// generator into the single file near-connect loads, near-signer-qr-executor.js. Its
 // manifest entry (the schema of near-connect 0.11; every field below is required by
 // `registerDebugWallet`):
 //

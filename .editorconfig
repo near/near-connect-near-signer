@@ -1,5 +1,4 @@
-# Editor defaults (Xcode 16 and later read this file too). Formatting itself is checked by
-# scripts/format.sh.
+# Editor defaults. `npm run format:check` checks the formatting itself.
 root = true
 
 [*]
@@ -12,6 +11,3 @@ indent_size = 4
 
 [*.{json,yml,yaml}]
 indent_size = 2
-
-[*.pbxproj]
-indent_style = tab

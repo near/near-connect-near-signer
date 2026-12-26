@@ -2,8 +2,8 @@
 // Signs with NEAR Signer through the phone's camera, from a terminal: the request is shown as a
 // loop of QR codes, the phone answers with one QR code whose text is typed or pasted back here
 // (an ML-DSA-65 key or signature is longer than one code: the phone shows a loop, and the text to
-// paste is the same; frame texts of that loop are taken line by line too). See README.md "Camera
-// transfer". No npm dependencies.
+// paste is the same; frame texts of that loop are taken line by line too). See near-signer-ios's
+// README.md, "Camera transfer". No npm dependencies.
 //
 //   near-signer-qr.mjs pubkey [--path m/44'/397'/0'/0'/1'] [--key-type ml-dsa-65]
 //   near-signer-qr.mjs sign-tx --tx BASE64 | --tx-file FILE [--path …] [--key-type …] [--public-key ed25519:…|ml-dsa-65:…]

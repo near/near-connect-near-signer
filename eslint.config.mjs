@@ -1,8 +1,7 @@
-// ESLint for host/optical: the shared modules run in browsers and in Node, the CLI and the tests
+// ESLint: the shared modules run in browsers and in Node, the CLI and the tests
 // in Node, and executor/main.js, executor/ble.js and executor/camera.js as plain scripts inside
 // their bundles, where the modules' exports and the scripts' top-level names are plain names in
-// scope (scripts/build-optical-executor.mjs). Run with `npm run lint`; scripts/format.sh --check
-// runs it too.
+// scope (scripts/build.mjs). Run with `npm run lint`.
 import fs from "node:fs";
 import js from "@eslint/js";
 import globals from "globals";
@@ -53,7 +52,7 @@ export default [
         },
     },
     {
-        files: ["*.mjs"],
+        files: ["*.mjs", "scripts/*.mjs", "test-support/*.mjs"],
         languageOptions: { globals: { ...globals.browser, ...globals.node } },
     },
     {
