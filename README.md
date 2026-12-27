@@ -13,7 +13,7 @@ runtime dependencies.
 |---|---|
 | [near-signer-ios](https://github.com/near/near-signer-ios) | the app, and the specification of both transports: "Camera transfer (QR codes)" and "Protocol" in its README |
 | near-connect-near-signer | this one: near-connect, the browser page and the Node.js command |
-| [near-signer-connector-rs](https://github.com/near/near-signer-connector-rs) | the camera transfer for Rust tools such as near-cli-rs |
+| [near-signer-connector-rs](https://github.com/near/near-signer-connector-rs) | the camera transfer in Rust, for command-line tools such as near-cli-rs |
 
 ## Layout
 
@@ -120,15 +120,19 @@ npm run test:sim       # both transports against near-signer-sim, the app's sign
 
 `test:sim` needs the simulator, built from a checkout of near-signer-ios next to this one
 (`swift build --product near-signer-sim`), or named by `NEAR_SIGNER_SIM`. It pipes requests through it
-with codes lost and reordered, a 300 KB deployment and a quantum-safe account among them, and runs the
+with codes lost and reordered (every kind of request, a 300 KB deployment and a quantum-safe account
+with its loop of answer codes among them) and runs the
 Bluetooth transport's 5 tests over a fake `navigator.bluetooth`.
 
 CI runs all of this, against near-signer-ios's `main`, and fails if the committed bundles differ from a
-fresh build. `browser-test/` drives the pages, the dapp and the executor in a headless Chromium; it
+fresh build. It also runs near-signer-connector-rs's `scripts/test-interop.sh` on this code: that test
+uses `near-signer-qr.mjs`, `borsh.mjs` and `scripts/make-deploy-tx.mjs`, and the other two repositories'
+CI runs `scripts/test-sim.sh` or this command, so renaming any of them is a change in all three. `browser-test/` drives the pages, the dapp and the executor in a headless Chromium; it
 isn't in CI, and `browser-test/lib.mjs` says how to run it.
 
 The frames must stay byte for byte the same as the app's and near-signer-connector-rs's. A change of
-the format starts in near-signer-ios, which specifies it.
+the format starts in near-signer-ios, whose README specifies it and says in which order to change the
+three ("Changing the format").
 
 ## License
 
