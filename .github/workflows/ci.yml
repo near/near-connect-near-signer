@@ -44,26 +44,28 @@ jobs:
       - name: Compare with the committed files
         run: git diff --exit-code -- near-signer-qr-executor.js near-signer-qr-camera.html
 
-  # Both transports against the app's own signing core, built from near-signer-ios's main branch, so
-  # a change of the format on either side shows up here.
-  simulator:
-    name: Test against near-signer-sim
-    runs-on: ubuntu-24.04
-    container: swift:6.3-noble
+  # Against the main branches of the other two repositories, so a change that breaks one of them shows
+  # up here: both transports against the app's signing core, then near-signer-connector-rs's test, which
+  # runs this repository's command and modules. macOS, whose runner has Swift, Rust and Node.js.
+  interop:
+    name: Test against the app and the Rust crate
+    runs-on: macos-26
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: near-connect-near-signer
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: near/near-signer-ios
           path: near-signer-ios
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: near/near-signer-connector-rs
+          path: near-signer-connector-rs
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ env.NODE_VERSION }}
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: near-signer-ios/.build
-          key: swiftpm-linux-swift6.3-${{ hashFiles('near-signer-ios/Package.swift') }}
       - run: swift build --package-path near-signer-ios --product near-signer-sim
-      # $GITHUB_WORKSPACE, not github.workspace: in a container only the former is the path inside it.
-      - run: NEAR_SIGNER_SIM="$GITHUB_WORKSPACE/near-signer-ios/.build/debug/near-signer-sim" scripts/test-sim.sh
+      - run: near-connect-near-signer/scripts/test-sim.sh
+      - run: near-signer-connector-rs/scripts/test-interop.sh

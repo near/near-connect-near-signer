@@ -14,7 +14,11 @@ JavaScript codec, terminal command and browser page. README.md describes the beh
 ## Rules
 
 - The wire format is specified in near-signer-ios's README ("Camera transfer", "Protocol"). The Swift,
-  JavaScript and Rust (near-signer-connector-rs) implementations must stay byte for byte compatible.
+  JavaScript and Rust (near-signer-connector-rs) implementations must stay byte for byte compatible;
+  that README's "Changing the format" gives the order of a change.
+- near-signer-connector-rs's `scripts/test-interop.sh` uses `near-signer-qr.mjs`, `borsh.mjs` and
+  `scripts/make-deploy-tx.mjs`, and near-signer-ios's CI runs `scripts/test-sim.sh`: keep their names
+  and options, or change them there too. CI's `interop` job runs both tests.
 - No runtime dependencies. `vendor/` is third-party code, unchanged.
 - The bundle has one scope: modules lose their imports and exports, so top-level names must not clash
   (`scripts/build.mjs`).

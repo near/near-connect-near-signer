@@ -1,6 +1,6 @@
 // Browser tests of the camera transfer's web side, driven by Playwright: the pages are opened in a
 // headless Chromium, the QR codes are read back from the canvas with jsQR, and near-signer-sim
-// plays the phone. Not part of CI (they need a browser): see README.md, "Testing".
+// plays the phone. Not part of CI (they need a browser): see README.md, "Development".
 //
 //   python3 -m http.server 8080 &                      # the pages
 //   (cd ../near-signer-ios && swift build --product near-signer-sim)   # the phone (or NEAR_SIGNER_SIM=/path)
@@ -9,8 +9,7 @@
 //   node test-index.mjs && node test-dapp.mjs && node test-dapp-edges.mjs
 //
 // test-dapp-ble.mjs, test-answer-loop.mjs and test-dapp-pq.mjs (testnet, see its header) run the
-// same way.
-//
+// same way, and preview.mjs saves a picture of every executor screen into preview/.
 import { chromium } from "playwright-core";
 import { PNG } from "pngjs";
 import jsQR from "jsqr";
